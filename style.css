@@ -1,0 +1,957 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap');
+
+/* ================= GLOBAL SETTINGS ================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    overflow-x: hidden;
+    background: linear-gradient(135deg, #190b18, #321426, #160d20);
+    color: #fff0f5;
+    font-family: 'Poppins', sans-serif;
+    position: relative;
+}
+
+button {
+    font-family: 'Poppins', sans-serif;
+    cursor: pointer;
+    border: none;
+    transition: 0.3s ease;
+}
+
+button:hover {
+    transform: translateY(-3px);
+}
+
+h1, h2, h3, h4 {
+    font-family: 'Cormorant Garamond', serif;
+}
+
+/* ================= STARRY BACKGROUND ================= */
+
+.stars {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+    background-image:
+        radial-gradient(2px 2px at 20% 30%, #ffffff, transparent),
+        radial-gradient(2px 2px at 70% 20%, #f9c8d9, transparent),
+        radial-gradient(2px 2px at 40% 80%, #ffffff, transparent),
+        radial-gradient(2px 2px at 90% 60%, #ffd6e7, transparent),
+        radial-gradient(2px 2px at 10% 70%, #ffffff, transparent);
+    background-size: 250px 250px;
+    animation: starMove 35s linear infinite;
+}
+
+@keyframes starMove {
+    from { background-position: 0 0; }
+    to { background-position: 250px 250px; }
+}
+
+.floating-hearts {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* ================= COMMON TEXT ================= */
+
+.small-heading {
+    color: #eeb8ca;
+    font-size: 13px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+}
+
+.welcome-text,
+.universe-description,
+.journey-intro,
+.anime-intro,
+.quiz-intro {
+    color: #e9d3df;
+    line-height: 1.9;
+    max-width: 650px;
+    margin: 15px auto;
+    font-size: 14px;
+}
+
+/* ================= WELCOME PAGE ================= */
+
+.welcome-page {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 35px 20px;
+    position: relative;
+    z-index: 2;
+}
+
+.welcome-content {
+    max-width: 750px;
+    animation: appear 1.5s ease;
+}
+
+.top-emoji {
+    font-size: 35px;
+    margin-bottom: 22px;
+    animation: float 3s ease-in-out infinite;
+}
+
+.welcome-content h1 {
+    font-size: clamp(38px, 6vw, 65px);
+    color: #ffe2eb;
+    text-shadow: 0 0 25px #f0a7c5;
+    margin: 12px 0;
+}
+
+.celebration-text {
+    margin: 22px auto;
+    color: #ffd7a8;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 25px;
+    font-weight: 600;
+    line-height: 1.8;
+    text-align: center;
+    animation: appear 1.5s ease;
+}
+
+.celebration-text span {
+    display: block;
+    color: #f3b8c8;
+    font-size: 27px;
+    margin-top: 5px;
+    text-shadow: 0 0 15px #e9a6bb70;
+}
+
+.envelope {
+    width: 110px;
+    height: 75px;
+    margin: 35px auto 25px;
+    background: linear-gradient(135deg, #e9a8bd, #b95d83);
+    border-radius: 8px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 0 30px #ec9fbe50;
+    animation: float 3s ease-in-out infinite;
+}
+
+.envelope-heart {
+    font-size: 38px;
+}
+
+#openSurprise {
+    padding: 14px 32px;
+    border-radius: 30px;
+    background: linear-gradient(135deg, #e9a3bb, #b95b80);
+    color: white;
+    font-size: 14px;
+    box-shadow: 0 5px 25px #e99cbb50;
+}
+
+#openSurprise:hover {
+    box-shadow: 0 5px 35px #f6b8d5a0;
+}
+
+.bottom-text {
+    margin-top: 25px;
+    color: #dcb3c7;
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+/* ================= SURPRISE PAGE ================= */
+
+.surprise-page {
+    display: none;
+    min-height: 100vh;
+    padding: 70px 20px;
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    animation: appear 1s ease;
+}
+
+.universe-container {
+    max-width: 1100px;
+    margin: auto;
+}
+
+.universe-container > h1 {
+    font-size: clamp(35px, 5vw, 55px);
+    color: #ffe0ed;
+    text-shadow: 0 0 20px #ef9cbb70;
+}
+
+/* ================= PLANET CARDS ================= */
+
+.planet-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 22px;
+    margin: 45px auto;
+}
+
+.planet-card {
+    padding: 30px 18px;
+    border-radius: 22px;
+    background: linear-gradient(145deg, #51253eaa, #291629dd);
+    border: 1px solid #eab2cc40;
+    box-shadow: 0 10px 35px #00000030;
+    cursor: pointer;
+    transition: 0.35s ease;
+}
+
+.planet-card:hover {
+    transform: translateY(-10px) scale(1.03);
+    border-color: #f5b7d2;
+    box-shadow: 0 10px 35px #e89fbd40;
+}
+
+.planet {
+    width: 85px;
+    height: 85px;
+    margin: 0 auto 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    font-size: 40px;
+    box-shadow: 0 0 25px #e9a6c050;
+}
+
+.planet-one { background: #753d55; }
+.planet-two { background: #66506d; }
+.planet-three { background: #91486a; }
+.planet-four { background: #41416a; }
+.planet-five { background: #614c75; }
+
+.planet-card h3 {
+    font-size: 24px;
+    color: #ffe0ec;
+    margin-bottom: 8px;
+}
+
+.planet-card p {
+    color: #d9c2d1;
+    font-size: 12px;
+}
+
+.universe-footer {
+    margin: 35px 0 70px;
+    color: #f1bfd2;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 25px;
+}
+
+/* ================= JOURNEY TIMELINE ================= */
+
+.journey-section {
+    padding: 60px 15px;
+    margin: 35px auto;
+    max-width: 850px;
+}
+
+.journey-section h2,
+.quiz-section h2,
+.anime-story h2 {
+    color: #ffe1ec;
+    font-size: clamp(34px, 5vw, 48px);
+    margin-bottom: 15px;
+}
+
+.timeline {
+    position: relative;
+    max-width: 700px;
+    margin: 45px auto;
+    text-align: left;
+}
+
+.timeline::before {
+    content: '';
+    position: absolute;
+    left: 25px;
+    top: 10px;
+    bottom: 10px;
+    width: 2px;
+    background: linear-gradient(#e9a6c5, #a66b9a);
+}
+
+.timeline-item {
+    position: relative;
+    display: flex;
+    gap: 22px;
+    margin-bottom: 35px;
+}
+
+.timeline-dot {
+    min-width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #51263f;
+    border: 1px solid #e9a6c5;
+    font-size: 23px;
+    z-index: 1;
+}
+
+.timeline-content {
+    padding: 22px;
+    background: #51253e88;
+    border: 1px solid #eab2cc40;
+    border-radius: 16px;
+    flex: 1;
+}
+
+.timeline-content span {
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #e9a6c5;
+}
+
+.timeline-content h3 {
+    font-size: 25px;
+    margin: 8px 0;
+    color: #ffe1ec;
+}
+
+.timeline-content p {
+    font-size: 13px;
+    color: #e4cbd8;
+    line-height: 1.8;
+}
+
+.journey-ending {
+    font-family: 'Cormorant Garamond', serif;
+    color: #f2bdd2;
+    font-size: 25px;
+}
+
+/* ================= ANIME LOVE STORY ================= */
+
+.anime-story {
+    padding: 65px 15px;
+    margin: 50px auto;
+    border-radius: 30px;
+    background: linear-gradient(145deg, #43203999, #24152fdd);
+    border: 1px solid #eeb6d044;
+    box-shadow: 0 15px 50px #00000030;
+}
+
+.anime-story > h2 {
+    text-shadow: 0 0 20px #f1a8ca70;
+}
+
+.anime-intro {
+    margin-bottom: 40px;
+}
+
+/* SIX-IMAGE SLIDESHOW */
+
+.anime-slideshow.anime-scenes {
+    display: block;
+    position: relative;
+    width: 100%;
+    max-width: 850px;
+    margin: 30px auto;
+    padding: 15px;
+    text-align: center;
+    box-sizing: border-box;
+}
+
+/* Hide every slide except the active one */
+
+.anime-slideshow .anime-scene-card {
+    display: none;
+    width: 100%;
+    min-width: 0;
+    min-height: 0;
+    padding: 0;
+    border: none;
+    overflow: hidden;
+    border-radius: 22px;
+    background: transparent;
+    box-shadow: 0 12px 35px #00000045;
+    animation: animeFade 0.7s ease;
+}
+
+.anime-slideshow .anime-scene-card.active {
+    display: block;
+}
+
+.anime-scene-card img {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    max-height: 550px;
+    object-fit: contain;
+    object-position: center;
+    margin: 0 auto;
+    border-radius: 22px;
+    background: #f4dce8;
+}
+
+@keyframes animeFade {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* SLIDE NAVIGATION */
+
+.anime-slide-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 25px;
+    margin: 22px auto 12px;
+}
+
+.anime-slide-prev,
+.anime-slide-next {
+    width: 42px;
+    height: 42px;
+    border: none;
+    border-radius: 50%;
+    background: #d99aab;
+    color: white;
+    font-size: 20px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.anime-slide-prev:hover,
+.anime-slide-next:hover {
+    background: #a94f6d;
+    transform: scale(1.1);
+}
+
+.anime-slide-count {
+    color: #f3c6d3;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+/* SLIDE DOTS */
+
+.anime-slide-dots {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    margin: 15px auto;
+}
+
+.anime-slide-dot {
+    width: 11px;
+    height: 11px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: #98717d;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.anime-slide-dot.active {
+    width: 27px;
+    border-radius: 10px;
+    background: #f3b6c8;
+}
+
+/* ANIME ENDING */
+
+.anime-ending {
+    padding: 35px 15px 10px;
+}
+
+.anime-ending h3 {
+    color: #ffd8e7;
+    font-size: 30px;
+    margin: 10px 0;
+}
+
+.anime-ending p {
+    color: #e5c4d6;
+    font-size: 13px;
+}
+
+/* ================= QUIZ SECTION ================= */
+
+.quiz-section {
+    max-width: 750px;
+    margin: 70px auto 30px;
+    padding: 45px 20px;
+}
+
+.quiz-card,
+.quiz-finale {
+    padding: 30px;
+    margin-top: 30px;
+    border-radius: 25px;
+    background: linear-gradient(145deg, #562a46, #301a34);
+    border: 1px solid #eeb5cf55;
+    box-shadow: 0 10px 35px #00000040;
+}
+
+.quiz-progress-info {
+    display: flex;
+    justify-content: space-between;
+    color: #f4c0d4;
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+.quiz-progress {
+    height: 7px;
+    background: #76506c;
+    border-radius: 10px;
+    margin: 15px 0 25px;
+    overflow: hidden;
+}
+
+.quiz-progress-fill {
+    height: 100%;
+    width: 0;
+    background: linear-gradient(90deg, #e9a3c1, #ffd4a8);
+    border-radius: 10px;
+    transition: width 0.4s ease;
+}
+
+.quiz-card h3 {
+    font-size: 27px;
+    color: #ffe3ed;
+    margin-bottom: 25px;
+}
+
+.quiz-answers {
+    display: grid;
+    gap: 12px;
+}
+
+.quiz-answer {
+    padding: 14px;
+    border-radius: 15px;
+    color: #ffe9f1;
+    background: #77425f;
+    border: 1px solid #e8b2ca50;
+}
+
+.quiz-answer:hover {
+    background: #a05a7b;
+}
+
+.quiz-feedback {
+    min-height: 25px;
+    margin-top: 15px;
+    color: #f6c5d8;
+    font-size: 13px;
+}
+
+.quiz-next,
+#quizRestart,
+.final-letter-button {
+    padding: 12px 25px;
+    border-radius: 25px;
+    color: white;
+    background: linear-gradient(135deg, #e7a1bd, #aa5279);
+    margin-top: 15px;
+}
+
+.quiz-finale {
+    text-align: center;
+}
+
+.quiz-finale h3 {
+    font-size: 32px;
+    color: #ffe0eb;
+    margin: 15px 0;
+}
+
+.quiz-finale p {
+    font-size: 13px;
+    color: #e7cbd9;
+    line-height: 1.9;
+    margin: 12px 0;
+}
+
+.finale-emoji {
+    font-size: 50px;
+}
+
+.finale-hearts {
+    font-size: 28px;
+    margin: 20px;
+}
+
+/* ================= MESSAGE POPUP ================= */
+
+.message-popup {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    background: #100713d9;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.popup-box {
+    position: relative;
+    max-width: 430px;
+    width: 100%;
+    padding: 40px 30px;
+    text-align: center;
+    background: linear-gradient(145deg, #693b58, #321d37);
+    border: 1px solid #f1b8d1;
+    border-radius: 25px;
+    box-shadow: 0 0 40px #e8a2c440;
+    animation: popupAppear 0.4s ease;
+}
+
+.popup-emoji {
+    font-size: 45px;
+}
+
+.popup-box h2 {
+    font-size: 30px;
+    margin: 15px 0;
+    color: #ffe1ec;
+}
+
+.popup-box p {
+    color: #ead2df;
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+.close-popup,
+.letter-close {
+    position: absolute;
+    top: 12px;
+    right: 17px;
+    background: transparent;
+    color: white;
+    font-size: 28px;
+}
+
+#popupCloseButton {
+    margin-top: 25px;
+    padding: 12px 23px;
+    border-radius: 25px;
+    color: white;
+    background: #b65c83;
+}
+
+/* ================= FINAL ROMANTIC LETTER ================= */
+
+.letter-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 30;
+    background: #100713ed;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    overflow-y: auto;
+}
+
+.letter-overlay.letter-visible {
+    display: flex !important;
+}
+
+.letter-container {
+    position: relative;
+    width: 100%;
+    max-width: 600px;
+    margin: auto;
+    text-align: center;
+}
+
+.letter-close {
+    z-index: 5;
+    font-size: 32px;
+}
+
+.letter-envelope {
+    max-width: 350px;
+    min-height: 210px;
+    margin: 40px auto;
+    padding: 65px 20px;
+    position: relative;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #e9a8c0, #a85079);
+    box-shadow: 0 10px 40px #00000060;
+    color: #fff;
+    animation: float 3s ease-in-out infinite;
+}
+
+.letter-envelope p {
+    margin-top: 10px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 23px;
+}
+
+.letter-heart {
+    font-size: 42px;
+}
+
+.letter-flap {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 55px;
+    background: #f2c2d4;
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+
+.letter-envelope.envelope-revealed {
+    animation: envelopeReveal 0.6s ease forwards;
+}
+
+@keyframes envelopeReveal {
+    from {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+    }
+    to {
+        transform: translateY(-20px) scale(0.95);
+        opacity: 0.85;
+    }
+}
+
+/* LETTER PAPER */
+
+.letter-paper {
+    display: none;
+    padding: 40px 35px;
+    margin: 25px auto;
+    background: linear-gradient(135deg, #fff1e7, #f8dfeb);
+    color: #603b50;
+    border-radius: 8px;
+    box-shadow: 0 10px 50px #00000060;
+    text-align: left;
+}
+
+.letter-paper.paper-visible {
+    display: block !important;
+    animation: paperAppear 0.8s ease;
+}
+
+.letter-paper h2 {
+    text-align: center;
+    font-size: 32px;
+    color: #8d4266;
+    margin: 15px 0 25px;
+}
+
+.letter-paper p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 19px;
+    line-height: 1.8;
+    margin: 15px 0;
+}
+
+.letter-greeting {
+    font-weight: 700;
+}
+
+.letter-ending {
+    text-align: right;
+    font-weight: 700;
+    color: #9b4b70;
+}
+
+.letter-decoration {
+    text-align: center;
+    font-size: 22px;
+}
+
+/* ================= GENERAL ANIMATIONS ================= */
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+@keyframes heartbeat {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.2);
+    }
+}
+
+@keyframes popupAppear {
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes paperAppear {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ================= RESPONSIVE DESIGN ================= */
+
+@media (max-width: 650px) {
+    .anime-slideshow.anime-scenes {
+        padding: 8px;
+    }
+
+    .anime-scene-card img {
+        max-height: 420px;
+    }
+}
+
+@media (max-width: 600px) {
+
+    .celebration-text {
+        font-size: 21px;
+    }
+
+    .celebration-text span {
+        font-size: 23px;
+    }
+
+    .welcome-content h1 {
+        font-size: 39px;
+    }
+
+    .surprise-page {
+        padding: 50px 14px;
+    }
+
+    .planet-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .planet-card {
+        padding: 22px 10px;
+    }
+
+    .planet-card h3 {
+        font-size: 20px;
+    }
+
+    .timeline-item {
+        gap: 12px;
+    }
+
+    .timeline-dot {
+        min-width: 43px;
+        height: 43px;
+        font-size: 19px;
+    }
+
+    .timeline::before {
+        left: 20px;
+    }
+
+    .timeline-content {
+        padding: 16px;
+    }
+
+    .timeline-content h3 {
+        font-size: 22px;
+    }
+
+    .anime-story {
+        padding: 45px 12px;
+    }
+
+    .anime-scene-card img {
+        max-height: 400px;
+    }
+
+    .anime-slide-controls {
+        gap: 18px;
+    }
+
+    .quiz-card,
+    .quiz-finale {
+        padding: 23px 15px;
+    }
+
+    .letter-paper {
+        padding: 30px 20px;
+    }
+
+    .letter-paper p {
+        font-size: 17px;
+    }
+}
+
+@media (max-width: 360px) {
+    .planet-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* REDUCED MOTION ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+    }
+}
